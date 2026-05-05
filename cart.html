@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Корзина — Earthwear</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Корзина интернет-магазина Earthwear.">
+    <link rel="stylesheet" href="css/style.css">
+    <script defer src="js/main.js"></script>
+</head>
+<body>
+<header class="header">
+    <div class="container header__inner">
+        <a href="index.html" class="logo">Earthwear</a>
+        <nav class="nav">
+            <a href="index.html" class="nav__link">Главная</a>
+            <a href="catalog.html" class="nav__link">Каталог</a>
+            <a href="looks.html" class="nav__link">Образы</a>
+            <a href="cart.html" class="nav__link nav__link--active">
+                Корзина
+                <span class="cart-count" id="cart-count">0</span>
+            </a>
+        </nav>
+    </div>
+</header>
+
+<main class="section">
+    <div class="container">
+        <h1 class="section__title">Корзина</h1>
+
+        <div id="cart-empty" class="cart-empty">
+            Ваша корзина пуста. <a href="catalog.html">Перейти в каталог</a> или <a href="looks.html">выбрать готовый образ</a>.
+        </div>
+
+        <div id="cart-content" class="cart" style="display: none;">
+            <table class="cart-table">
+                <thead>
+                <tr>
+                    <th>Товар / образ</th>
+                    <th>Цена</th>
+                    <th>Количество</th>
+                    <th>Сумма</th>
+                    <th></th>
+                </tr>
+                </thead>
+                <tbody id="cart-items"></tbody>
+            </table>
+
+            <div class="cart-summary">
+                <p class="cart-summary__total">
+                    Итого: <span id="cart-total-price">0 ₽</span>
+                </p>
+                <button class="btn btn--primary">Перейти к оформлению</button>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer class="footer">
+    <div class="container footer__inner">
+        <p>© 2026 Earthwear. Корзина.</p>
+    </div>
+</footer>
+</body>
+</html>

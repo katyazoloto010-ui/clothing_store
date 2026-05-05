@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Каталог — Earthwear</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Каталог одежды для мужчин и женщин, украшений и аксессуаров Earthwear.">
+    <link rel="stylesheet" href="css/style.css">
+    <script defer src="js/main.js"></script>
+</head>
+<body>
+<header class="header">
+    <div class="container header__inner">
+        <a href="index.html" class="logo">Earthwear</a>
+        <nav class="nav">
+            <a href="index.html" class="nav__link">Главная</a>
+            <a href="catalog.html" class="nav__link nav__link--active">Каталог</a>
+            <a href="looks.html" class="nav__link">Образы</a>
+            <a href="cart.html" class="nav__link">
+                Корзина
+                <span class="cart-count" id="cart-count">0</span>
+            </a>
+        </nav>
+    </div>
+</header>
+
+<main class="section">
+    <div class="container">
+        <h1 class="section__title">Каталог одежды и украшений</h1>
+
+        <div class="catalog__layout">
+            <aside class="sidebar">
+                <h2 class="sidebar__title">Фильтр по разделам</h2>
+                <div class="sidebar__block">
+                    <p class="sidebar__label">Категория</p>
+                    <ul class="sidebar__list">
+                        <li><button class="filter-btn" data-category="all">Все товары</button></li>
+                        <li><button class="filter-btn" data-category="women" id="women">Женская одежда</button></li>
+                        <li><button class="filter-btn" data-category="men" id="men">Мужская одежда</button></li>
+                        <li><button class="filter-btn" data-category="jewelry" id="jewelry">Украшения</button></li>
+                    </ul>
+                </div>
+            </aside>
+
+            <section class="catalog__content">
+                <div class="product-grid">
+
+                    <!-- Женская одежда -->
+                    <article class="product-card" data-category="women">
+                        <a href="product.html" class="product-card__link">
+                            <div class="product-card__image">
+                                <div class="img-placeholder">Костюм «Шоколадный латте»</div>
+                            </div>
+                            <h3 class="product-card__title">Костюм «Шоколадный латте»</h3>
+                        </a>
+                        <p class="product-card__subtitle">жакет и брюки, шоколадный оттенок</p>
+                        <p class="product-card__price" data-price="12990">12 990 ₽</p>
+                        <button
+                            class="btn btn--primary product-card__btn"
+                            data-add-to-cart
+                            data-id="w1"
+                            data-name="Костюм «Шоколадный латте»"
+                            data-price="12990"
+                        >
+                            В корзину
+                        </button>
+                    </article>
+
+                    <article class="product-card" data-category="women">
+                        <div class="product-card__image">
+                            <div class="img-placeholder">Платье «Винное»</div>
+                        </div>
+                        <h3 class="product-card__title">Платье миди «Винное»</h3>
+                        <p class="product-card__subtitle">бордовый оттенок, мягкий трикотаж</p>
+                        <p class="product-card__price" data-price="8990">8 990 ₽</p>
+                        <button
+                            class="btn btn--primary product-card__btn"
+                            data-add-to-cart
+                            data-id="w2"
+                            data-name="Платье миди «Винное»"
+                            data-price="8990"
+                        >
+                            В корзину
+                        </button>
+                    </article>
+
+                    <article class="product-card" data-category="women">
+                        <div class="product-card__image">
+                            <div class="img-placeholder">Кардиган «Тёплый песок»</div>
+                        </div>
+                        <h3 class="product-card__title">Кардиган «Тёплый песок»</h3>
+                        <p class="product-card__subtitle">объёмная вязка, бежевый меланж</p>
+                        <p class="product-card__price" data-price="7490">7 490 ₽</p>
+                        <button
+                            class="btn btn--primary product-card__btn"
+                            data-add-to-cart
+                            data-id="w3"
+                            data-name="Кардиган «Тёплый песок»"
+                            data-price="7490"
+                        >
+                            В корзину
+                        </button>
+                    </article>
+
+                    <!-- Мужская одежда -->
+                    <article class="product-card" data-category="men">
+                        <div class="product-card__image">
+                            <div class="img-placeholder">Костюм «Песочный берег»</div>
+                        </div>
+                        <h3 class="product-card__title">Костюм «Песочный берег»</h3>
+                        <p class="product-card__subtitle">лен, расслабленный силуэт</p>
+                        <p class="product-card__price" data-price="14990">14 990 ₽</p>
+                        <button
+                            class="btn btn--primary product-card__btn"
+                            data-add-to-cart
+                            data-id="m1"
+                            data-name="Костюм «Песочный берег»"
+                            data-price="14990"
+                        >
+                            В корзину
+                        </button>
+                    </article>
+
+                    <article class="product-card" data-category="men">
+                        <div class="product-card__image">
+                            <div class="img-placeholder">Рубашка «Глубокий индиго»</div>
+                        </div>
+                        <h3 class="product-card__title">Рубашка «Глубокий индиго»</h3>
+                        <p class="product-card__subtitle">хлопок, прямой крой</p>
+                        <p class="product-card__price" data-price="4990">4 990 ₽</p>
+                        <button
+                            class="btn btn--primary product-card__btn"
+                            data-add-to-cart
+                            data-id="m2"
+                            data-name="Рубашка «Глубокий индиго»"
+                            data-price="4990"
+                        >
+                            В корзину
+                        </button>
+                    </article>
+
+                    <article class="product-card" data-category="men">
+                        <div class="product-card__image">
+                            <div class="img-placeholder">Брюки «Хаки-сити»</div>
+                        </div>
+                        <h3 class="product-card__title">Брюки «Хаки-сити»</h3>
+                        <p class="product-card__subtitle">прямой крой, натуральный хлопок</p>
+                        <p class="product-card__price" data-price="5990">5 990 ₽</p>
+                        <button
+                            class="btn btn--primary product-card__btn"
+                            data-add-to-cart
+                            data-id="m3"
+                            data-name="Брюки «Хаки-сити»"
+                            data-price="5990"
+                        >
+                            В корзину
+                        </button>
+                    </article>
+
+                    <!-- Украшения -->
+                    <article class="product-card" data-category="jewelry">
+                        <div class="product-card__image">
+                            <div class="img-placeholder">Серьги-кольца «Тёплый металл»</div>
+                        </div>
+                        <h3 class="product-card__title">Серьги-кольца «Тёплый металл»</h3>
+                        <p class="product-card__subtitle">минималистичный дизайн</p>
+                        <p class="product-card__price" data-price="2990">2 990 ₽</p>
+                        <button
+                            class="btn btn--primary product-card__btn"
+                            data-add-to-cart
+                            data-id="j1"
+                            data-name="Серьги-кольца «Тёплый металл»"
+                            data-price="2990"
+                        >
+                            В корзину
+                        </button>
+                    </article>
+
+                    <article class="product-card" data-category="jewelry">
+                        <div class="product-card__image">
+                            <div class="img-placeholder">Колье «Лесной мох»</div>
+                        </div>
+                        <h3 class="product-card__title">Колье «Лесной мох»</h3>
+                        <p class="product-card__subtitle">текстильный шнур и камни в оттенке хаки</p>
+                        <p class="product-card__price" data-price="3490">3 490 ₽</p>
+                        <button
+                            class="btn btn--primary product-card__btn"
+                            data-add-to-cart
+                            data-id="j2"
+                            data-name="Колье «Лесной мох»"
+                            data-price="3490"
+                        >
+                            В корзину
+                        </button>
+                    </article>
+
+                    <article class="product-card" data-category="jewelry">
+                        <div class="product-card__image">
+                            <div class="img-placeholder">Браслет «Глубокий синий»</div>
+                        </div>
+                        <h3 class="product-card__title">Браслет «Глубокий синий»</h3>
+                        <p class="product-card__subtitle">переплетённые шнуры и металлическая фурнитура</p>
+                        <p class="product-card__price" data-price="2590">2 590 ₽</p>
+                        <button
+                            class="btn btn--primary product-card__btn"
+                            data-add-to-cart
+                            data-id="j3"
+                            data-name="Браслет «Глубокий синий»"
+                            data-price="2590"
+                        >
+                            В корзину
+                        </button>
+                    </article>
+
+                </div>
+            </section>
+        </div>
+    </div>
+</main>
+
+<footer class="footer">
+    <div class="container footer__inner">
+        <p>© 2026 Earthwear. Каталог одежды и украшений.</p>
+    </div>
+</footer>
+</body>
+</html>
