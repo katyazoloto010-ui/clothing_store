@@ -100,6 +100,7 @@ button {
     border-radius: 999px;
     font-size: 14px;
     color: var(--color-text-muted);
+    height: fit-content;
     transition: background-color .15s ease, color .15s ease;
 }
 
@@ -254,6 +255,28 @@ button {
     gap: 10px;
 }
 
+.hero__promo {
+    margin-top: 20px;
+    padding: 14px 18px;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.08);
+    color: #fff;
+    max-width: 520px;
+    font-size: 15px;
+    line-height: 1.6;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.hero__promo-code {
+    display: inline-flex;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(245, 242, 233, 0.16);
+    color: #fff;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+}
+
 .hero__image {
     flex: 1 1 260px;
     display: flex;
@@ -372,7 +395,7 @@ button {
 .photo-frame {
     background: #f5f2e9;
     border-radius: 18px;
-    padding: 4px;
+    padding: 0;
     box-shadow: 0 10px 24px rgba(0, 0, 0, 0.4);
 }
 
@@ -384,9 +407,20 @@ button {
 .photo-frame__placeholder {
     flex: 1;
     border-radius: 14px;
-    border: 1px dashed rgba(120, 110, 95, 0.6);
+    border: 1px solid rgba(120, 110, 95, 0.6);
     background: repeating-linear-gradient(-45deg,#f5f2e9,#f5f2e9 4px,#ece6d8 4px,#ece6d8 8px);
     color: #6c5e4a;
+    padding: 0;
+    overflow: hidden;
+}
+
+img.photo-frame__placeholder {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 14px;
+}    padding: 0;
     font-size: 13px;
     display: flex;
     align-items: center;
@@ -446,6 +480,15 @@ button {
 
 .product-card__image {
     margin-bottom: 8px;
+    padding: 0;
+}
+
+.product-card__image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 14px;
 }
 
 .product-card__title {
@@ -486,6 +529,13 @@ button {
     justify-content: center;
     text-align: center;
     padding: 8px;
+}
+
+img.img-placeholder {
+    padding: 0;
+    width: 100%;
+    height: 140px;
+    object-fit: cover;
 }
 
 .img-placeholder--large {
@@ -563,6 +613,25 @@ button {
     border-radius: var(--radius-lg);
     padding: 16px;
     border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.product-page__gallery {
+    padding: 0;
+}
+
+.product-page__image-main,
+.product-page__thumbs,
+.photo-frame {
+    padding: 0;
+}
+
+.product-page__image-main img,
+.product-page__thumbs img,
+.photo-frame img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
 }
 
 .product-page__thumbs {
@@ -697,6 +766,155 @@ button {
     background: none;
 }
 
+.cart-promo {
+    margin-bottom: 18px;
+}
+
+.cart-promo__row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    margin-top: 8px;
+}
+
+.cart-promo input {
+    flex: 1;
+    min-width: 180px;
+    padding: 12px 14px;
+    border-radius: 999px;
+    border: 1px solid rgba(245, 242, 233, 0.16);
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--color-text-main);
+}
+
+.cart-promo__message {
+    margin: 0;
+    font-size: 13px;
+    color: var(--color-text-muted);
+}
+
+.cart-promo__message--success {
+    color: #86efac;
+}
+
+.cart-promo__message--error {
+    color: #f97373;
+}
+
+.cart-details {
+    display: grid;
+    gap: 10px;
+    padding: 18px;
+    border-radius: var(--radius-lg);
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    margin-bottom: 18px;
+}
+
+.cart-detail-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    color: var(--color-text-muted);
+}
+
+.cart-detail-row--total {
+    color: var(--color-text-main);
+    font-weight: 700;
+}
+
+.cart-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+}
+
+.order-confirmation {
+    margin-top: 16px;
+    padding: 16px;
+    border-radius: var(--radius-lg);
+    background: rgba(115, 86, 60, 0.12);
+    border: 1px solid rgba(245, 242, 233, 0.12);
+    color: var(--color-card-solid);
+}
+
+.orders-list {
+    display: grid;
+    gap: 18px;
+    animation: ordersFadeIn 0.5s ease;
+}
+
+@keyframes ordersFadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.order-card {
+    background-color: var(--color-card-bg);
+    border-radius: var(--radius-lg);
+    padding: 18px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.order-card__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.order-card__title {
+    margin: 0;
+    font-size: 18px;
+}
+
+.order-card__toggle {
+    font-size: 13px;
+    padding: 6px 12px;
+}
+
+.order-card__details {
+    /* По умолчанию видим */
+}
+
+.order-card__meta {
+    margin: 0 0 10px;
+    font-size: 14px;
+    color: var(--color-text-muted);
+}
+
+.order-card__items {
+    display: grid;
+    gap: 10px;
+    margin-bottom: 14px;
+}
+
+.order-card__item {
+    display: grid;
+    grid-template-columns: 2fr 0.7fr 1fr;
+    gap: 12px;
+    align-items: center;
+    font-size: 13px;
+}
+
+.order-card__item span {
+    display: block;
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 720px) {
+    .cart-table th,
+    .cart-table td,
+    .order-card__item {
+        font-size: 12px;
+    }
+
+    .order-card__item {
+        grid-template-columns: 1.6fr 0.6fr 1fr;
+    }
+}
+
 /* Лукбук */
 
 .look-grid {
@@ -800,4 +1018,81 @@ button {
     .footer__inner {
         flex-direction: column;
     }
+}
+
+/* Модальное окно */
+
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    animation: modalFadeIn 0.3s ease forwards;
+}
+
+@keyframes modalFadeIn {
+    to { opacity: 1; }
+}
+
+.modal__overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(4px);
+}
+
+.modal__content {
+    position: relative;
+    background: var(--color-card-bg);
+    border-radius: var(--radius-lg);
+    padding: 32px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: var(--shadow-soft);
+    max-width: 400px;
+    width: 90%;
+    text-align: center;
+}
+
+.modal__body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+}
+
+.modal__title {
+    margin: 0;
+    font-size: 20px;
+    color: var(--color-text-main);
+}
+
+.modal__text {
+    margin: 0;
+    font-size: 14px;
+    color: var(--color-text-muted);
+}
+
+/* Анимация спиннера */
+
+.payment-spinner {
+    width: 48px;
+    height: 48px;
+    border: 3px solid rgba(245, 242, 233, 0.1);
+    border-top: 3px solid var(--accent-olive);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
 }

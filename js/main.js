@@ -1,4 +1,10 @@
 const CART_KEY = 'earthwear_cart';
+const ORDERS_KEY = 'earthwear_orders';
+const PROMO_CODES = {
+    STORE15: { type: 'percent', value: 15, label: '-15%' }
+};
+
+let activePromo = null;
 
 function loadCart() {
     try {
@@ -11,6 +17,19 @@ function loadCart() {
 
 function saveCart(cart) {
     localStorage.setItem(CART_KEY, JSON.stringify(cart));
+}
+
+function loadOrders() {
+    try {
+        const raw = localStorage.getItem(ORDERS_KEY);
+        return raw ? JSON.parse(raw) : [];
+    } catch (e) {
+        return [];
+    }
+}
+
+function saveOrders(orders) {
+    localStorage.setItem(ORDERS_KEY, JSON.stringify(orders));
 }
 
 function updateCartCount() {
@@ -26,6 +45,13 @@ function formatPrice(num) {
         currency: 'RUB',
         maximumFractionDigits: 0
     }).format(num);
+}
+
+function formatDate(iso) {
+    const date = new Date(iso);
+    return new Intl.DateTimeFormat('ru-RU', {
+        day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit'
+    }).format(date);
 }
 
 function addToCart(product, qty = 1) {
@@ -80,28 +106,61 @@ function initCatalogFilters() {
     });
 }
 
-function renderCart() {
+function getPromoDiscount(subtotal) {
+    if (!activePromo) return 0;
+    if (activePromo.type === 'percent') {
+        return Math.round(subtotal * activePromo.value / 100);
+    }
+    return activePromo.value;
+}
+
+function applyPromoCode(code) {
+    const normalized = String(code || '').trim().toUpperCase();
+    const promo = PROMO_CODES[normalized];
+    if (!promo) {
+        resetPromo();
+        return { success: false, message: 'Данный промокод не найден.' };
+    }
+    activePromo = { ...promo, code: normalized };
+    return { success: true, message: 'Промокод применен' };
+}
+
+function resetPromo() {
+    activePromo = null;
+}
+
+function renderCart(promoResult = null) {
     const itemsContainer = document.getElementById('cart-items');
     const emptyBlock = document.getElementById('cart-empty');
     const cartContent = document.getElementById('cart-content');
-    const totalEl = document.getElementById('cart-total-price');
+    const subtotalEl = document.getElementById('cart-subtotal');
+    const discountEl = document.getElementById('cart-discount');
+    const finalEl = document.getElementById('cart-final-price');
+    const promoMessageEl = document.getElementById('promo-message');
+    const promoApplyInput = document.getElementById('promo-code-input');
 
-    if (!itemsContainer || !emptyBlock || !cartContent || !totalEl) return;
+    if (!itemsContainer || !emptyBlock || !cartContent || !subtotalEl || !discountEl || !finalEl) return;
 
     const cart = loadCart();
+    const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+    const discount = getPromoDiscount(subtotal);
+    const total = Math.max(0, subtotal - discount);
 
     if (cart.length === 0) {
         emptyBlock.style.display = '';
         cartContent.style.display = 'none';
-        totalEl.textContent = '0 ₽';
+        subtotalEl.textContent = '0 ₽';
+        discountEl.textContent = '0 ₽';
+        finalEl.textContent = '0 ₽';
+        if (promoMessageEl) promoMessageEl.textContent = '';
+        if (promoApplyInput) promoApplyInput.value = '';
+        resetPromo();
         return;
     }
 
     emptyBlock.style.display = 'none';
     cartContent.style.display = '';
-
     itemsContainer.innerHTML = '';
-    let total = 0;
 
     cart.forEach(item => {
         const row = document.createElement('tr');
@@ -136,23 +195,35 @@ function renderCart() {
 
         const sumTd = document.createElement('td');
         const sum = item.price * item.qty;
-        total += sum;
         sumTd.textContent = formatPrice(sum);
 
         const removeTd = document.createElement('td');
         const removeBtn = document.createElement('button');
         removeBtn.className = 'cart-remove-btn';
         removeBtn.textContent = 'Удалить';
-        removeBtn.addEventListener('click', () => {
-            removeItem(item.id);
-        });
+        removeBtn.addEventListener('click', () => removeItem(item.id));
         removeTd.appendChild(removeBtn);
 
         row.append(nameTd, priceTd, qtyTd, sumTd, removeTd);
         itemsContainer.appendChild(row);
     });
 
-    totalEl.textContent = formatPrice(total);
+    subtotalEl.textContent = formatPrice(subtotal);
+    discountEl.textContent = formatPrice(discount);
+    finalEl.textContent = formatPrice(total);
+
+    if (promoMessageEl) {
+        const promoMessage = promoResult || (activePromo
+            ? { success: true, message: 'Промокод применен' }
+            : { success: null, message: 'Введите промокод для скидки.' });
+
+        promoMessageEl.textContent = promoMessage.message;
+        promoMessageEl.classList.toggle('cart-promo__message--success', promoMessage.success === true);
+        promoMessageEl.classList.toggle('cart-promo__message--error', promoMessage.success === false);
+    }
+    if (promoApplyInput && activePromo) {
+        promoApplyInput.value = activePromo.code;
+    }
 }
 
 function changeItemQty(id, newQty) {
@@ -178,9 +249,156 @@ function removeItem(id) {
     renderCart();
 }
 
+function handlePromoApply() {
+    const promoInput = document.getElementById('promo-code-input');
+    const promoMessageEl = document.getElementById('promo-message');
+    if (!promoInput || !promoMessageEl) return;
+
+    const value = promoInput.value;
+    const result = applyPromoCode(value);
+    promoMessageEl.textContent = result.message;
+    renderCart(result);
+}
+
+function handleCheckout() {
+    const cart = loadCart();
+    if (cart.length === 0) {
+        alert('Ваша корзина пуста. Добавьте товар перед оформлением.');
+        return;
+    }
+
+    // Показываем модальное окно оплаты
+    const modal = document.getElementById('payment-modal');
+    if (modal) {
+        modal.style.display = 'flex';
+    }
+
+    // Имитируем процесс оплаты (3 секунды)
+    setTimeout(() => {
+        const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+        const discount = getPromoDiscount(subtotal);
+        const total = Math.max(0, subtotal - discount);
+
+        const order = {
+            id: Date.now().toString(),
+            createdAt: new Date().toISOString(),
+            items: cart,
+            subtotal,
+            discount,
+            total,
+            promoCode: activePromo ? activePromo.code : null
+        };
+
+        const orders = loadOrders();
+        orders.unshift(order);
+        saveOrders(orders);
+        saveCart([]);
+        updateCartCount();
+        renderCart();
+
+        resetPromo();
+
+        // Плавно перенаправляем на страницу заказов
+        window.location.href = 'orders.html';
+    }, 3000);
+}
+
+function renderOrdersPage() {
+    const ordersList = document.getElementById('orders-list');
+    const ordersEmpty = document.getElementById('orders-empty');
+    if (!ordersList || !ordersEmpty) return;
+
+    const orders = loadOrders();
+    if (!orders.length) {
+        ordersEmpty.style.display = '';
+        ordersList.style.display = 'none';
+        return;
+    }
+
+    ordersEmpty.style.display = 'none';
+    ordersList.style.display = '';
+    ordersList.innerHTML = '';
+
+    orders.forEach(order => {
+        const card = document.createElement('div');
+        card.className = 'order-card';
+
+        const header = document.createElement('div');
+        header.className = 'order-card__header';
+
+        const title = document.createElement('h2');
+        title.className = 'order-card__title';
+        title.textContent = `Заказ #${order.id}`;
+
+        const toggleBtn = document.createElement('button');
+        toggleBtn.className = 'btn btn--ghost order-card__toggle';
+        toggleBtn.textContent = 'Скрыть заказ';
+        toggleBtn.setAttribute('data-order-id', order.id);
+
+        header.append(title, toggleBtn);
+
+        const details = document.createElement('div');
+        details.className = 'order-card__details';
+
+        const meta = document.createElement('p');
+        meta.className = 'order-card__meta';
+        meta.textContent = `Дата: ${formatDate(order.createdAt)} • Сумма: ${formatPrice(order.total)}`;
+        if (order.promoCode) {
+            meta.textContent += ` • Промокод: ${order.promoCode}`;
+        }
+
+        const itemsWrapper = document.createElement('div');
+        itemsWrapper.className = 'order-card__items';
+
+        order.items.forEach(item => {
+            const itemRow = document.createElement('div');
+            itemRow.className = 'order-card__item';
+
+            const name = document.createElement('span');
+            name.textContent = item.name;
+
+            const qty = document.createElement('span');
+            qty.textContent = `x${item.qty}`;
+
+            const sum = document.createElement('span');
+            sum.textContent = formatPrice(item.price * item.qty);
+
+            itemRow.append(name, qty, sum);
+            itemsWrapper.appendChild(itemRow);
+        });
+
+        const totals = document.createElement('p');
+        totals.className = 'order-card__meta';
+        totals.textContent = `Итого: ${formatPrice(order.subtotal)} — скидка ${formatPrice(order.discount)} = ${formatPrice(order.total)}`;
+
+        details.append(meta, itemsWrapper, totals);
+        card.append(header, details);
+        ordersList.appendChild(card);
+
+        // Добавляем обработчик для кнопки
+        toggleBtn.addEventListener('click', () => {
+            const isHidden = details.style.display === 'none';
+            details.style.display = isHidden ? '' : 'none';
+            toggleBtn.textContent = isHidden ? 'Скрыть заказ' : 'Показать заказ';
+        });
+    });
+}
+
 document.addEventListener('DOMContentLoaded', () => {
     updateCartCount();
     initAddToCartButtons();
     initCatalogFilters();
-    renderCart(); // отработает только на странице корзины
+    renderCart();
+
+    const promoBtn = document.getElementById('promo-apply-btn');
+    if (promoBtn) {
+        promoBtn.addEventListener('click', handlePromoApply);
+    }
+
+    const checkoutBtn = document.getElementById('checkout-btn');
+    if (checkoutBtn) {
+        checkoutBtn.addEventListener('click', handleCheckout);
+    }
+
+    renderOrdersPage();
 });
